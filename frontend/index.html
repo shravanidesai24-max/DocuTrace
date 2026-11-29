@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=3.3">
 </head>
 <body>
   <!-- Background Glow & Grid Canvas -->
@@ -74,6 +74,21 @@
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           <span>Analysis Visualizer</span>
         </button>
+
+        <button class="nav-item" data-tab="ocr" id="nav-ocr">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <span>OCR Studio</span>
+        </button>
+
+        <button class="nav-item" data-tab="batch" id="nav-batch">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Batch Analysis</span>
+        </button>
+
+        <button class="nav-item" data-tab="certificates" id="nav-certificates">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Certificate Hub</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -90,8 +105,8 @@
       <!-- Top Header Bar -->
       <header class="app-header">
         <div class="header-left">
-          <h1 class="page-title" id="page-heading">System Overview & Dashboard</h1>
-          <p class="page-subtitle" id="page-subheading">Intelligent multi-algorithm verification and similarity analysis platform</p>
+          <h1 class="page-title" id="page-heading">System Overview &amp; Dashboard</h1>
+          <p class="page-subtitle" id="page-subheading">Intelligent multi-layer verification and similarity analysis platform</p>
         </div>
         <div class="header-actions">
 
@@ -104,230 +119,342 @@
 
       <!-- TAB 1: DASHBOARD -->
       <section class="tab-panel active" id="panel-dashboard">
-        <!-- Metric Cards -->
+
+        <!-- Offline System Status Bar -->
+        <div class="panel-card glass-panel" style="padding:1rem 1.35rem;margin-bottom:1.25rem;border-left:4px solid var(--indigo);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.3rem;">
+              <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:999px;background:rgba(79,70,229,0.12);color:var(--indigo);">Institutional Integrity Monitor</span>
+              <span id="dash-offline-badge" style="font-size:0.7rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:999px;background:rgba(16,185,129,0.12);color:var(--emerald);">● Offline Vault Connected</span>
+              <span id="dash-db-size-badge" style="font-size:0.7rem;font-weight:600;padding:0.2rem 0.6rem;border-radius:999px;background:rgba(6,182,212,0.12);color:var(--cyan);">Local Vault: docutrace.db</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">
+              Real-time overview of document similarity checks, scanned submission OCR quality, certificate authenticity audits, and risk distribution.
+            </p>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="app.refreshDashboardData()">
+            Refresh Live Metrics
+          </button>
+        </div>
+
+        <!-- Primary KPI Cards (Live Local Vault Telemetry) -->
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-icon-wrapper cyan">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
             <div class="stat-data">
-              <span class="stat-value" id="stat-total-docs">5</span>
-              <span class="stat-label">Documents in Corpus</span>
+              <span class="stat-value" id="stat-total-docs">0</span>
+              <span class="stat-label">Corpus Documents</span>
             </div>
-            <div class="stat-tag">Ready for Comparison</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <div class="stat-data">
-              <span class="stat-value" id="stat-exact-dups">1</span>
-              <span class="stat-label">Exact Duplicates Detected</span>
-            </div>
-            <div class="stat-tag">Instant Hash Detection</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-icon-wrapper amber">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div class="stat-data">
-              <span class="stat-value" id="stat-suspicious-docs">1</span>
-              <span class="stat-label">Suspicious Records Flagged</span>
-            </div>
-            <div class="stat-tag">Homoglyphs & Date Paradox</div>
+            <div class="stat-tag" id="stat-orig-susp-breakdown">0 Original · 0 Suspicious</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-icon-wrapper indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
             <div class="stat-data">
-              <span class="stat-value">&lt; 1.8 ms</span>
-              <span class="stat-label">Average Analysis Speed</span>
+              <span class="stat-value" id="stat-avg-similarity">0%</span>
+              <span class="stat-label">Avg Plagiarism Rate</span>
             </div>
-            <div class="stat-tag">Ultra-Fast Processing</div>
+            <div class="stat-tag" id="stat-exact-dups-tag">Across 0 Comparisons</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div class="stat-data">
+              <span class="stat-value" id="stat-total-certs">0</span>
+              <span class="stat-label">Registered Certificates</span>
+            </div>
+            <div class="stat-tag" id="stat-audit-summary-tag">0 Integrity Audits Logged</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </div>
+            <div class="stat-data">
+              <span class="stat-value" id="stat-ocr-and-imgs">0</span>
+              <span class="stat-label">OCR Scans &amp; Diagrams</span>
+            </div>
+            <div class="stat-tag" id="stat-ocr-imgs-tag">0% Avg Scan Confidence</div>
           </div>
         </div>
 
-        <!-- Real-Life Problem Scenarios Row -->
-        <div class="section-title-group">
-          <h2 class="section-title">Real-Life Test Scenarios (From DocuTrace Spec)</h2>
-          <p class="section-subtitle">Click any scenario card below to immediately run DocuTrace's multi-algorithm analysis</p>
+        <!-- Hidden legacy counters for backward JS compatibility -->
+        <span id="stat-exact-dups" style="display:none;">0</span>
+        <span id="stat-suspicious-docs" style="display:none;">0</span>
+        <span id="stat-total-audits" style="display:none;">0</span>
+
+        <!-- Analytics Row: Risk Breakdown & Live OCR/Certificate Snapshots -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;margin-bottom:1.25rem;">
+          
+          <!-- Left: Submission & Integrity Health Breakdown -->
+          <div class="panel-card glass-panel" style="margin-bottom:0;">
+            <div class="panel-header" style="margin-bottom:0.9rem;">
+              <h3 class="panel-title">Corpus &amp; Integrity Risk Breakdown</h3>
+              <p class="panel-subtitle">Distribution across uploaded documents, similarity checks, and tamper audits</p>
+            </div>
+
+            <!-- Bar 1: Corpus Balance -->
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem;">
+                <span style="font-weight:600;color:var(--text-primary);">Corpus Balance (Original vs Suspicious)</span>
+                <span id="dash-bar-corpus-label" style="color:var(--text-muted);font-weight:600;">0 / 0</span>
+              </div>
+              <div style="height:10px;border-radius:999px;background:rgba(239,68,68,0.22);overflow:hidden;display:flex;">
+                <div id="dash-bar-orig-fill" style="width:50%;background:#10b981;transition:width 0.4s;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">
+                <span>📗 Original Reference</span>
+                <span>📕 Suspicious Submission</span>
+              </div>
+            </div>
+
+            <!-- Bar 2: Plagiarism Similarity Risk -->
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem;">
+                <span style="font-weight:600;color:var(--text-primary);">Plagiarism Check Outcomes</span>
+                <span id="dash-bar-sim-label" style="color:var(--text-muted);font-weight:600;">0 High · 0 Med · 0 Low</span>
+              </div>
+              <div style="height:10px;border-radius:999px;background:rgba(148,163,184,0.18);overflow:hidden;display:flex;">
+                <div id="dash-bar-sim-high" style="width:0%;background:#ef4444;transition:width 0.4s;"></div>
+                <div id="dash-bar-sim-med" style="width:0%;background:#f59e0b;transition:width 0.4s;"></div>
+                <div id="dash-bar-sim-low" style="width:0%;background:#10b981;transition:width 0.4s;"></div>
+              </div>
+              <div style="display:flex;gap:1rem;font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">
+                <span><span style="color:#ef4444;">●</span> High (&ge;70%)</span>
+                <span><span style="color:#f59e0b;">●</span> Moderate (35–69%)</span>
+                <span><span style="color:#10b981;">●</span> Low (&lt;35%)</span>
+              </div>
+            </div>
+
+            <!-- Bar 3: Authenticity Audit Verdicts -->
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:0.35rem;">
+                <span style="font-weight:600;color:var(--text-primary);">Document Integrity Audit Verdicts</span>
+                <span id="dash-bar-audit-label" style="color:var(--text-muted);font-weight:600;">0 Genuine · 0 Review · 0 Flagged</span>
+              </div>
+              <div style="height:10px;border-radius:999px;background:rgba(148,163,184,0.18);overflow:hidden;display:flex;">
+                <div id="dash-bar-audit-genuine" style="width:0%;background:#10b981;transition:width 0.4s;"></div>
+                <div id="dash-bar-audit-review" style="width:0%;background:#f59e0b;transition:width 0.4s;"></div>
+                <div id="dash-bar-audit-flagged" style="width:0%;background:#ef4444;transition:width 0.4s;"></div>
+              </div>
+              <div style="display:flex;gap:1rem;font-size:0.72rem;color:var(--text-muted);margin-top:0.25rem;">
+                <span><span style="color:#10b981;">●</span> Verified Genuine</span>
+                <span><span style="color:#f59e0b;">●</span> Needs Review</span>
+                <span><span style="color:#ef4444;">●</span> High-Risk Altered</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Latest OCR Scans & Certificate Registry Snapshot -->
+          <div class="panel-card glass-panel" style="margin-bottom:0;">
+            <div class="panel-header" style="margin-bottom:0.75rem;">
+              <h3 class="panel-title">Latest Scans &amp; Issued Certificates</h3>
+              <p class="panel-subtitle">Most recent digitized OCR pages and sealed certificate entries</p>
+            </div>
+            
+            <div style="margin-bottom:0.9rem;">
+              <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:0.4rem;">Recent OCR Scans</div>
+              <div id="dash-recent-ocr-list" style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.8rem;">
+                <div style="color:var(--text-muted);">Loading OCR scans…</div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:0.4rem;">Latest Registered Certificates</div>
+              <div id="dash-recent-certs-list" style="display:flex;flex-direction:column;gap:0.35rem;font-size:0.8rem;">
+                <div style="color:var(--text-muted);">Loading certificates…</div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="scenario-grid">
-          <!-- Problem 1 Card -->
-          <div class="scenario-card" id="card-scenario-1" data-scenario="smart_campus">
-            <div class="scenario-badge badge-amber">Problem 1: Plagiarism & Paraphrasing Test</div>
-            <h3 class="scenario-title">Research Papers Plagiarism & Diff Test</h3>
-            <p class="scenario-desc">Compares Original (Research_Paper_01) vs Suspect (Research_Paper_02) using KMP, Rabin-Karp, Edit Distance DP, and Jaccard.</p>
-            <div class="scenario-meta">
-              <div class="meta-row">
-                <span class="meta-tag meta-ref">Original / Reference</span>
-                <span class="meta-title" id="sc1-doc-a">Research_Paper_01</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-tag meta-suspect">Suspect / Submitted</span>
-                <span class="meta-title" id="sc1-doc-b">Research_Paper_02</span>
-              </div>
+        <!-- Bottom Row: Live Audit Activity Feeds -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:1.25rem;">
+          
+          <!-- Recent Plagiarism Comparisons Table -->
+          <div class="panel-card glass-panel" style="margin-bottom:0;">
+            <div class="panel-header" style="margin-bottom:0.65rem;">
+              <h3 class="panel-title">Recent Plagiarism Comparisons</h3>
+              <p class="panel-subtitle">Latest document-to-document similarity audits</p>
             </div>
-            <button class="btn btn-scenario" onclick="event.stopPropagation(); loadAndRunScenario('smart_campus')">
-              Run Plagiarism & Diff Test &rarr;
-            </button>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border-light, rgba(148,163,184,0.2));">
+                    <th style="text-align:left;padding:0.45rem 0.5rem;color:var(--text-muted);">Reference vs Suspect</th>
+                    <th style="text-align:center;padding:0.45rem 0.5rem;color:var(--text-muted);">Similarity</th>
+                    <th style="text-align:center;padding:0.45rem 0.5rem;color:var(--text-muted);">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-recent-comparisons-tbody">
+                  <tr><td colspan="3" style="text-align:center;padding:1.25rem;color:var(--text-muted);">No comparisons recorded yet</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <!-- Problem 2 Card -->
-          <div class="scenario-card" id="card-scenario-2" data-scenario="duplicate">
-            <div class="scenario-badge badge-emerald">Problem 2: Exact Duplicate Detection</div>
-            <h3 class="scenario-title">Cryptographic SHA-256 Identity Check</h3>
-            <p class="scenario-desc">Computes 256-bit SHA-256 digests in O(N) linear time to check if Suspect is an exact duplicate of Original.</p>
-            <div class="scenario-meta">
-              <div class="meta-row">
-                <span class="meta-tag meta-ref">Original / Reference</span>
-                <span class="meta-title" id="sc2-doc-a">Research_Paper_01</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-tag meta-suspect">Suspect / Submitted</span>
-                <span class="meta-title" id="sc2-doc-b">Research_Paper_02</span>
-              </div>
+          <!-- Recent Authenticity & Tamper Audits Table -->
+          <div class="panel-card glass-panel" style="margin-bottom:0;">
+            <div class="panel-header" style="margin-bottom:0.65rem;">
+              <h3 class="panel-title">Recent Integrity &amp; Tamper Audits</h3>
+              <p class="panel-subtitle">Latest certificate and submission security evaluations</p>
             </div>
-            <button class="btn btn-scenario" onclick="event.stopPropagation(); loadAndRunScenario('duplicate')">
-              Detect Exact Duplicate &rarr;
-            </button>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border-light, rgba(148,163,184,0.2));">
+                    <th style="text-align:left;padding:0.45rem 0.5rem;color:var(--text-muted);">Document / File</th>
+                    <th style="text-align:center;padding:0.45rem 0.5rem;color:var(--text-muted);">Verdict</th>
+                    <th style="text-align:center;padding:0.45rem 0.5rem;color:var(--text-muted);">Flags</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-recent-verifications-tbody">
+                  <tr><td colspan="3" style="text-align:center;padding:1.25rem;color:var(--text-muted);">No integrity audits recorded yet</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <!-- Problem 3 Card -->
-          <div class="scenario-card" id="card-scenario-3" data-scenario="certificate">
-            <div class="scenario-badge badge-rose">Problem 3: Document Authenticity Audit</div>
-            <h3 class="scenario-title">Suspect Document Authenticity Audit</h3>
-            <p class="scenario-desc">Audits Suspect (Research_Paper_02) for Unicode homoglyphs, zero-width characters, digital signatures, and metadata integrity.</p>
-            <div class="scenario-meta">
-              <div class="meta-row">
-                <span class="meta-tag meta-suspect">Suspect / Submitted</span>
-                <span class="meta-title" id="sc3-doc-b">Research_Paper_02</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-tag meta-ref">Audit Target</span>
-                <span class="meta-title">Unicode Homoglyphs, Evasion & Metadata</span>
-              </div>
-            </div>
-            <button class="btn btn-scenario" onclick="event.stopPropagation(); loadAndRunScenario('certificate')">
-              Run Authenticity Audit &rarr;
-            </button>
-          </div>
-
-          <!-- Scenario 4 Card -->
-          <div class="scenario-card" id="card-scenario-4" data-scenario="distinct">
-            <div class="scenario-badge badge-cyan">Problem 4: Independent Work & Divergence</div>
-            <h3 class="scenario-title">Lexical Diversity & Originality Verification</h3>
-            <p class="scenario-desc">Measures unique authorial sentences and vocabulary divergence between Research_Paper_01 and Research_Paper_02.</p>
-            <div class="scenario-meta">
-              <div class="meta-row">
-                <span class="meta-tag meta-ref">Original / Reference</span>
-                <span class="meta-title" id="sc4-doc-a">Research_Paper_01</span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-tag meta-suspect">Suspect / Submitted</span>
-                <span class="meta-title" id="sc4-doc-b">Research_Paper_02</span>
-              </div>
-            </div>
-            <button class="btn btn-scenario" onclick="event.stopPropagation(); loadAndRunScenario('distinct')">
-              Verify Unique Contributions &rarr;
-            </button>
-          </div>
         </div>
 
       </section>
 
       <!-- TAB 2: UPLOAD & CORPUS MANAGEMENT -->
+      <!-- TAB 2: DOCUMENT UPLOAD & CORPUS MANAGER -->
       <section class="tab-panel" id="panel-upload">
-        <div class="grid-2col">
-          <!-- Upload Box -->
-          <div class="panel-card glass-panel">
-            <div class="panel-header">
+        
+        <!-- DUAL SEPARATE UPLOAD SECTIONS -->
+        <div class="dual-upload-grid">
+          
+          <!-- SECTION 1: UPLOAD ORIGINAL / REFERENCE DOCUMENT -->
+          <div class="panel-card glass-panel upload-card-orig">
+            <div class="panel-header" style="border-bottom: 1px solid rgba(16, 185, 129, 0.2); padding-bottom: 0.75rem; margin-bottom: 1rem;">
               <div>
-                <h3 class="panel-title">Upload New Document</h3>
-                <p class="panel-subtitle">Upload PDF, DOCX, TXT files or paste text directly</p>
+                <span class="badge-type-original" style="margin-bottom: 0.35rem;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px; height:12px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  ORIGINAL / REFERENCE CORPUS
+                </span>
+                <h3 class="panel-title" style="color: #ffffff;">Upload Original Reference Document</h3>
+                <p class="panel-subtitle" style="color: var(--text-muted);">Master publications, textbook chapters, verified course references, or baseline templates</p>
               </div>
             </div>
 
-            <!-- Drag & Drop Zone -->
-            <div class="drop-zone" id="file-drop-zone">
-              <input type="file" id="file-input" class="file-input-hidden" accept=".pdf,.docx,.doc,.txt">
+            <!-- Drop Zone Original -->
+            <div class="drop-zone drop-zone-orig" id="file-drop-zone-orig">
+              <input type="file" id="file-input-orig" class="file-input-hidden" accept=".pdf,.docx,.doc,.txt">
               <div class="drop-zone-content">
-                <div class="drop-zone-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="drop-zone-icon" style="color: #10b981;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 </div>
                 <div class="drop-zone-text">
-                  <strong>Click to select a file</strong> or drag & drop here
+                  <strong style="color: #10b981;">Click to choose Original file</strong> or drag & drop here
                 </div>
-                <p class="drop-zone-hint">Supports PDF, Word (.docx), and Plain Text (.txt)</p>
-                <div class="selected-file-badge" id="selected-file-display" style="display: none;"></div>
+                <p class="drop-zone-hint">PDF, Word (.docx), or Text (.txt)</p>
+                <div class="selected-file-badge" id="selected-file-orig-display" style="display: none; background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7;"></div>
               </div>
             </div>
 
-            <div class="divider-text">OR PASTE TEXT DIRECTLY</div>
-
-            <div class="form-group">
-              <label for="upload-doc-title">Document Title / Label</label>
-              <input type="text" id="upload-doc-title" class="form-input" placeholder="e.g. Student Assignment Submission — Group 4">
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="upload-orig-title">Reference Title / Label</label>
+              <input type="text" id="upload-orig-title" class="form-input" placeholder="e.g. Research_Paper_01 (Published Master Reference)">
             </div>
 
-            <div class="form-group">
-              <label for="upload-doc-category">Document Category</label>
-              <select id="upload-doc-category" class="form-select">
-                <option value="Academic Assignment">Academic Assignment / Report</option>
-                <option value="Certificate or Credential">Certificate or Official Credential</option>
-                <option value="Research Paper">Research Paper / Thesis</option>
-                <option value="General Document">General Document</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="upload-doc-text">Paste Text Content</label>
-              <textarea id="upload-doc-text" class="form-textarea" rows="5" placeholder="Paste extracted or raw text here..."></textarea>
-              <div class="textarea-counter">
-                <span id="char-counter">0 characters</span> &bull; <span id="word-counter">0 words</span>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button class="btn btn-primary" id="btn-submit-upload">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Extract Text & Add to Corpus
+            <div class="form-actions" style="margin-top: 1rem;">
+              <button class="btn btn-upload-orig" id="btn-submit-upload-orig" style="width: 100%;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                Add as Original Reference Document
               </button>
-              <button class="btn btn-secondary" id="btn-clear-upload">Clear Form</button>
             </div>
           </div>
 
-          <!-- Corpus Document List -->
-          <div class="panel-card glass-panel">
-            <div class="panel-header">
+          <!-- SECTION 2: UPLOAD SUSPICIOUS / SUBMITTED DOCUMENT -->
+          <div class="panel-card glass-panel upload-card-susp">
+            <div class="panel-header" style="border-bottom: 1px solid rgba(239, 68, 68, 0.2); padding-bottom: 0.75rem; margin-bottom: 1rem;">
               <div>
-                <h3 class="panel-title">Document Repository / Corpus</h3>
-                <p class="panel-subtitle">Available documents for comparison and verification</p>
+                <span class="badge-type-suspect" style="margin-bottom: 0.35rem;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px; height:12px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  SUSPICIOUS / SUBMISSION TARGET
+                </span>
+                <h3 class="panel-title" style="color: #ffffff;">Upload Suspicious / Candidate Document</h3>
+                <p class="panel-subtitle" style="color: var(--text-muted);">Unverified student homework, candidate term papers, or suspect files to audit for plagiarism</p>
               </div>
-              <button class="btn btn-sm btn-secondary" id="btn-refresh-corpus">Refresh</button>
             </div>
 
-            <div class="corpus-table-container">
-              <table class="data-table" id="table-corpus">
-                <thead>
-                  <tr>
-                    <th>Document</th>
-                    <th>Category</th>
-                    <th>Words</th>
-                    <th>SHA-256 Hash</th>
-                    <th style="min-width: 260px;">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="corpus-tbody">
-                  <!-- Dynamically populated -->
-                </tbody>
-              </table>
+            <!-- Drop Zone Suspect -->
+            <div class="drop-zone drop-zone-susp" id="file-drop-zone-susp">
+              <input type="file" id="file-input-susp" class="file-input-hidden" accept=".pdf,.docx,.doc,.txt">
+              <div class="drop-zone-content">
+                <div class="drop-zone-icon" style="color: #ef4444;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="drop-zone-text">
+                  <strong style="color: #ef4444;">Click to choose Candidate file</strong> or drag & drop here
+                </div>
+                <p class="drop-zone-hint">PDF, Word (.docx), or Text (.txt)</p>
+                <div class="selected-file-badge" id="selected-file-susp-display" style="display: none; background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5;"></div>
+              </div>
             </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="upload-susp-title">Submission Title / Student Name</label>
+              <input type="text" id="upload-susp-title" class="form-input" placeholder="e.g. Research_Paper_02 (Student Lab Submission)">
+            </div>
+
+            <div class="form-actions" style="margin-top: 1rem;">
+              <button class="btn btn-upload-susp" id="btn-submit-upload-susp" style="width: 100%;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Add as Suspicious / Candidate Submission
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corpus Document List with Filter Tabs -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h3 class="panel-title">Document Repository / Classified Corpus</h3>
+              <p class="panel-subtitle">Audited repository categorized into Original References and Suspicious Submissions</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <button class="btn btn-sm btn-secondary" id="btn-refresh-corpus">Refresh Repository</button>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="corpus-filter-tabs">
+            <button class="corpus-filter-btn active" id="tab-filter-all" onclick="app.setCorpusFilter('all')">
+              All Documents (<span id="count-filter-all">0</span>)
+            </button>
+            <button class="corpus-filter-btn filter-orig" id="tab-filter-orig" onclick="app.setCorpusFilter('original')">
+              📗 Original Reference Corpus (<span id="count-filter-orig">0</span>)
+            </button>
+            <button class="corpus-filter-btn filter-susp" id="tab-filter-susp" onclick="app.setCorpusFilter('suspicious')">
+              📕 Suspicious / Submitted Papers (<span id="count-filter-susp">0</span>)
+            </button>
+          </div>
+
+          <div class="corpus-table-container">
+            <table class="data-table" id="table-corpus">
+              <thead>
+                <tr>
+                  <th>Document Details</th>
+                  <th>Document Classification</th>
+                  <th>Words</th>
+                  <th>SHA-256 Hash</th>
+                  <th style="min-width: 280px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="corpus-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -461,6 +588,84 @@
             </div>
           </div>
 
+          <!-- Multi-Dimensional Similarity Breakdown -->
+          <div class="panel-card glass-panel" style="margin-top: 1.5rem; border: 1px solid rgba(79, 70, 229, 0.35); background: linear-gradient(145deg, rgba(30, 27, 75, 0.4), rgba(15, 23, 42, 0.6));">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+              <div>
+                <span class="algo-card-badge indigo" style="margin-bottom: 0.35rem; display: inline-block;">Comprehensive Evaluation</span>
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0;">Multi-Dimensional Similarity Analysis</h3>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">Evaluates textual content, copied passages, document structure, and visual diagram elements.</p>
+              </div>
+              <div style="text-align: right;">
+                <span style="font-size: 0.78rem; color: var(--text-muted);">Overall Similarity Score</span>
+                <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8;" id="mm-display-stotal">--%</div>
+              </div>
+            </div>
+
+            <!-- Modality Progress Bars Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                  <span style="color: #38bdf8; font-weight: 600;">Text Similarity</span>
+                  <span id="mm-st-val" style="font-weight: 700; color: #fff;">--%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden;">
+                  <div id="mm-st-bar" style="height: 100%; width: 0%; background: #38bdf8; transition: width 0.6s ease;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;">
+                  <span>Direct &amp; Paraphrased Text</span>
+                  <span id="mm-st-weight" style="display: none;">0.40</span>
+                  <span>Vocabulary &amp; Sentences</span>
+                </div>
+              </div>
+
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                  <span style="color: #818cf8; font-weight: 600;">Passage Matching</span>
+                  <span id="mm-sp-val" style="font-weight: 700; color: #fff;">--%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden;">
+                  <div id="mm-sp-bar" style="height: 100%; width: 0%; background: #818cf8; transition: width 0.6s ease;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;">
+                  <span>Copied Passages</span>
+                  <span id="mm-sp-weight" style="display: none;">0.25</span>
+                  <span>Consecutive Phrases</span>
+                </div>
+              </div>
+
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                  <span style="color: #34d399; font-weight: 600;">Document Structure</span>
+                  <span id="mm-ss-val" style="font-weight: 700; color: #fff;">--%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden;">
+                  <div id="mm-ss-bar" style="height: 100%; width: 0%; background: #34d399; transition: width 0.6s ease;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;">
+                  <span>Section Organization</span>
+                  <span id="mm-ss-weight" style="display: none;">0.15</span>
+                  <span>Heading Ordering</span>
+                </div>
+              </div>
+
+              <div style="background: rgba(15, 23, 42, 0.6); padding: 0.85rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                  <span style="color: #f59e0b; font-weight: 600;">Diagrams &amp; Figures</span>
+                  <span id="mm-si-val" style="font-weight: 700; color: #fff;">--%</span>
+                </div>
+                <div style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden;">
+                  <div id="mm-si-bar" style="height: 100%; width: 0%; background: #f59e0b; transition: width 0.6s ease;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;">
+                  <span>Visual Content</span>
+                  <span id="mm-si-weight" style="display: none;">0.20</span>
+                  <span>Charts &amp; Figures</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Analysis Breakdown Cards Grid -->
           <div class="algo-breakdown-grid" style="margin-top: 1.5rem;">
             <!-- Card 1: Phrase Matching -->
@@ -528,6 +733,103 @@
               <div class="algo-metric-row">
                 <span class="metric-label">Overlap Score:</span>
                 <strong class="metric-val" id="jac-score-val">--</strong>
+              </div>
+            </div>
+
+            <!-- Card 5: Structural Alignment (LCS) -->
+            <div class="algo-card">
+              <div class="algo-card-header">
+                <span class="algo-card-badge emerald">Structural Alignment</span>
+              </div>
+              <h4 class="algo-card-title">Heading Sequence (LCS)</h4>
+              <p class="algo-card-info" id="lcs-card-detail">Applies Longest Common Subsequence to analyze document section ordering and outline organization.</p>
+              <div class="algo-metric-row">
+                <span class="metric-label">LCS Match Length:</span>
+                <strong class="metric-val" id="lcs-length-val">--</strong>
+              </div>
+              <div class="algo-metric-row">
+                <span class="metric-label">Structural Score:</span>
+                <strong class="metric-val" id="lcs-score-val">--</strong>
+              </div>
+            </div>
+
+            <!-- Card 6: Image & Diagram Similarity -->
+            <div class="algo-card">
+              <div class="algo-card-header">
+                <span class="algo-card-badge amber">Visual Content</span>
+              </div>
+              <h4 class="algo-card-title">Diagrams &amp; Figures (pHash/SSIM)</h4>
+              <p class="algo-card-info" id="img-card-detail">Extracts embedded figures and detects diagram reuse using perceptual hashing and feature matching.</p>
+              <div class="algo-metric-row">
+                <span class="metric-label">Diagrams Inspected:</span>
+                <strong class="metric-val" id="img-counts-val">--</strong>
+              </div>
+              <div class="algo-metric-row">
+                <span class="metric-label">Visual Similarity:</span>
+                <strong class="metric-val" id="img-score-val">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Structural Organization & Diagram Match Details -->
+          <div class="panel-card glass-panel" id="multimodal-details-panel" style="margin-top: 1.5rem; display: none;">
+            <div class="panel-header" style="cursor: pointer; display: flex; justify-content: space-between; align-items: center;" id="toggle-multimodal-details">
+              <div>
+                <span class="algo-card-badge emerald" style="margin-bottom: 0.35rem; display: inline-block;">Detailed Evidence</span>
+                <h3 class="panel-title" style="margin: 0;">Structural Organization &amp; Diagram Inspection</h3>
+                <p class="panel-subtitle">Section sequence alignment via LCS and extracted embedded diagram comparison</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-multimodal-text">
+                Show Details &darr;
+              </button>
+            </div>
+
+            <div id="multimodal-details-content" style="display: none; padding-top: 1rem; border-top: 1px solid var(--border-light); margin-top: 0.75rem;">
+              <!-- Section 1: Structural Heading Alignment -->
+              <div style="margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                  <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-heading); margin: 0;">
+                    Heading &amp; Section Sequence Alignment (LCS)
+                  </h4>
+                  <span class="badge-emerald" id="lcs-match-summary" style="padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+                    --
+                  </span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 0.75rem;">
+                  <div style="background: var(--bg-surface-2); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                    <strong style="font-size: 0.8rem; color: #0284c7;">Document A Headings Sequence:</strong>
+                    <div id="headings-doc-a-list" style="margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.25rem;">
+                      <em>None detected</em>
+                    </div>
+                  </div>
+                  <div style="background: var(--bg-surface-2); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-light);">
+                    <strong style="font-size: 0.8rem; color: #7c3aed;">Document B Headings Sequence:</strong>
+                    <div id="headings-doc-b-list" style="margin-top: 0.4rem; font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.25rem;">
+                      <em>None detected</em>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <strong style="font-size: 0.8rem; color: #059669;">Aligned Common Heading Sequence:</strong>
+                  <div id="headings-common-lcs-list" style="margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                    <em>No common heading sequence found</em>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Diagram & Figure Matches -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                  <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-heading); margin: 0;">
+                    Embedded Diagram &amp; Screenshot Inspection (pHash + SSIM + ORB)
+                  </h4>
+                  <span id="diagrams-summary-tag" class="badge-amber" style="padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+                    --
+                  </span>
+                </div>
+                <div id="diagram-pairs-gallery" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.75rem;">
+                  <p style="color: var(--text-muted); font-size: 0.83rem;">No embedded diagrams detected in the documents.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -696,6 +998,40 @@
               </div>
             </div>
           </div>
+
+          <!-- Certificate Cryptographic QR & Master Registry Audit -->
+          <div class="panel-card glass-panel" id="cert-qr-forensics-container" style="margin-top: 1.25rem; display: none;">
+            <div class="panel-header">
+              <div>
+                <span class="algo-card-badge cyan" style="margin-bottom: 0.35rem; display: inline-block;">Institutional Root of Trust</span>
+                <h4 class="panel-title" style="margin: 0;">Digitally Signed QR Code &amp; Registry Verification</h4>
+                <p class="panel-subtitle">OpenCV QR code detection, cryptographic signature validation, and master registry integrity check</p>
+              </div>
+              <span id="qr-status-badge" class="badge-emerald" style="padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">
+                VERIFIED
+              </span>
+            </div>
+            <div id="cert-qr-details-body" style="margin-top: 0.75rem;">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+
+          <!-- Visual Modification Heatmap & Font Forensics -->
+          <div class="panel-card glass-panel" id="cert-visual-heatmap-container" style="margin-top: 1.25rem; display: none;">
+            <div class="panel-header">
+              <div>
+                <span class="algo-card-badge rose" style="margin-bottom: 0.35rem; display: inline-block;">Visual Difference Forensics</span>
+                <h4 class="panel-title" style="margin: 0;">Visual Tampering Detection &amp; Structural SSIM Heatmap</h4>
+                <p class="panel-subtitle">Pixel-level structural difference analysis highlighting altered text, stamps, grades, and font anomalies</p>
+              </div>
+              <span id="heatmap-status-badge" class="badge-rose" style="padding: 0.35rem 0.75rem; border-radius: 6px; font-weight: 700; font-size: 0.8rem;">
+                TAMPERING DETECTED
+              </span>
+            </div>
+            <div id="cert-visual-heatmap-body" style="margin-top: 1rem;">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
         </div>
       </section>
 
@@ -760,6 +1096,22 @@
                 <svg id="svg-chart-similarity" width="100%" height="240" viewBox="0 0 500 240"></svg>
               </div>
             </div>
+
+            <div class="chart-card">
+              <h4 class="chart-title">Detection Score by Plagiarism Type</h4>
+              <p class="chart-desc">Compares single-method detection against DocuTrace's multi-layer composite score across copy, paraphrase, and reordered cases.</p>
+              <div class="chart-canvas-container" id="chart-scenario-comparison">
+                <svg id="svg-chart-scenarios" width="100%" height="240" viewBox="0 0 500 240"></svg>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <h4 class="chart-title">Similarity Accuracy vs Actual Overlap</h4>
+              <p class="chart-desc">Measures how closely DocuTrace's composite score tracks true overlap (0% to 100%) compared to exact-match checking alone.</p>
+              <div class="chart-canvas-container" id="chart-accuracy-calibration">
+                <svg id="svg-chart-calibration" width="100%" height="240" viewBox="0 0 500 240"></svg>
+              </div>
+            </div>
           </div>
 
           <!-- Performance Summary Card -->
@@ -801,10 +1153,10 @@
       <!-- TAB 6: ANALYSIS VISUALIZER -->
       <section class="tab-panel" id="panel-visualizer">
         <div class="panel-card glass-panel">
-          <div class="panel-header">
+          <div class="panel-header" style="flex-direction:column;align-items:flex-start;gap:0.85rem;">
             <div>
               <h3 class="panel-title">Interactive Analysis Visualizer</h3>
-              <p class="panel-subtitle">Step-by-step visualization of how DocuTrace compares and analyses documents</p>
+              <p class="panel-subtitle">Inspect live how DocuTrace detects exact phrases, paraphrased edits, shared vocabulary, document structure, and similarity fingerprints</p>
             </div>
             <!-- Visualizer Sub-tabs -->
             <div class="visualizer-tabs">
@@ -812,29 +1164,558 @@
               <button class="viz-tab" data-algo="rabin_karp">Passage Detection</button>
               <button class="viz-tab" data-algo="edit_distance">Edit Analysis</button>
               <button class="viz-tab" data-algo="jaccard">Vocabulary Overlap</button>
+              <button class="viz-tab" data-algo="lcs">Outline Structure</button>
+              <button class="viz-tab" data-algo="minhash">Fingerprint Match</button>
             </div>
+          </div>
+
+          <!-- Load Excerpt From Real Corpus Documents -->
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;padding:0.7rem 0.9rem;background:rgba(79,70,229,0.05);border:1px solid rgba(79,70,229,0.16);border-radius:10px;margin-top:0.75rem;">
+            <span style="font-size:0.78rem;font-weight:700;color:var(--primary);white-space:nowrap;">Test With Uploaded Docs:</span>
+            <select id="viz-select-doc-a" class="form-select form-select-sm" style="flex:1;min-width:160px;">
+              <option value="">-- Original Reference --</option>
+            </select>
+            <select id="viz-select-doc-b" class="form-select form-select-sm" style="flex:1;min-width:160px;">
+              <option value="">-- Suspicious Submission --</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-viz-load-docs" onclick="app.loadDocsIntoVisualizer()">
+              Load Excerpt &amp; Analyze
+            </button>
           </div>
 
           <!-- Dynamic Visualizer Controls Bar -->
           <div class="viz-controls-bar">
-            <div class="form-group" style="flex: 1;">
-              <label for="viz-input-text1" id="viz-label-text1">Source Text / Haystack</label>
-              <input type="text" id="viz-input-text1" class="form-input" value="The Smart Campus System helps students report problems">
+            <div class="form-group" style="flex: 1; min-width: 240px;">
+              <label for="viz-input-text1" id="viz-label-text1">Original / Source Text</label>
+              <textarea id="viz-input-text1" class="form-textarea" rows="2">The Smart Campus System helps students report classroom and facility issues online.</textarea>
             </div>
-            <div class="form-group" style="flex: 1;" id="viz-group-text2">
-              <label for="viz-input-text2" id="viz-label-text2">Pattern / Target Text</label>
-              <input type="text" id="viz-input-text2" class="form-input" value="Campus System">
+            <div class="form-group" style="flex: 1; min-width: 240px;" id="viz-group-text2">
+              <label for="viz-input-text2" id="viz-label-text2">Phrase / Target Text to Match</label>
+              <textarea id="viz-input-text2" class="form-textarea" rows="2">Campus System</textarea>
             </div>
-            <button class="btn btn-primary" id="btn-run-viz-step" style="align-self: flex-end;">
+            <button class="btn btn-primary" id="btn-run-viz-step" style="align-self: flex-end; height: 42px;">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              Step-by-Step Compute
+              Analyze &amp; Visualize
             </button>
           </div>
 
           <!-- Visualizer Interactive Workspace Canvas -->
           <div class="viz-workspace" id="viz-workspace-container">
-            <!-- Dynamically populated visualizer elements (LPS table, DP grid, Hash slide, Venn diagram) -->
+            <!-- Dynamically populated interactive visualizations -->
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: OCR STUDIO ==================== -->
+      <section class="tab-panel" id="panel-ocr">
+        <!-- Drop Zone -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">OCR Scanning Studio</h3>
+            <p class="panel-subtitle">8-stage computer vision preprocessing pipeline for scanned assignments and handwritten pages</p>
+          </div>
+          <div id="ocr-dropzone" style="border:2px dashed rgba(99,102,241,0.5);border-radius:12px;padding:2.5rem;text-align:center;cursor:pointer;transition:border-color 0.2s;background:rgba(99,102,241,0.04);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:48px;height:48px;margin:0 auto 1rem;display:block;color:var(--indigo);"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <p style="font-size:1rem;font-weight:600;color:var(--text-primary);margin:0 0 0.4rem;">Drop a scanned image or PDF here</p>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 1rem;">Accepts .png · .jpg · .jpeg · .bmp · .webp · .pdf</p>
+            <input type="file" id="ocr-file-input" accept=".png,.jpg,.jpeg,.bmp,.webp,.pdf" style="display:none;">
+            <button class="btn btn-primary" onclick="document.getElementById('ocr-file-input').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Choose File
+            </button>
+          </div>
+
+          <div style="margin-top:1rem;display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="ocr-ref-hint" placeholder="Reference hint (optional doc name for CER)" style="flex:1;min-width:200px;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;">
+            <button class="btn btn-primary" id="btn-run-ocr" onclick="app.executeOcrScan()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Run OCR Pipeline
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Pipeline Preview (populated after scan) -->
+        <div class="panel-card glass-panel" id="ocr-stages-card" style="display:none;">
+          <div class="panel-header">
+            <h3 class="panel-title">Stage-by-Stage Preview</h3>
+            <p class="panel-subtitle">Each processing stage output — Raw Input through final annotated bounding boxes</p>
+          </div>
+          <div id="ocr-stage-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:0.5rem;"></div>
+        </div>
+
+        <!-- OCR Results -->
+        <div class="panel-card glass-panel" id="ocr-results-card" style="display:none;">
+          <div class="panel-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;">
+            <div>
+              <h3 class="panel-title">Extracted Text &amp; Quality Metrics</h3>
+              <p class="panel-subtitle">Recognized content, deskew angle, confidence, and character error rate</p>
+            </div>
+            <div id="ocr-quality-badge" style="padding:0.3rem 0.9rem;border-radius:999px;font-size:0.78rem;font-weight:700;letter-spacing:0.04em;"></div>
+          </div>
+
+          <!-- Metric row -->
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <div style="flex:1;min-width:140px;background:rgba(99,102,241,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Avg. Confidence</div>
+              <div id="ocr-confidence-val" style="font-size:1.5rem;font-weight:700;color:var(--indigo);">—</div>
+              <div style="margin-top:0.4rem;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;">
+                <div id="ocr-confidence-bar" style="height:100%;background:linear-gradient(90deg,var(--indigo),var(--cyan));width:0%;transition:width 0.8s ease;border-radius:3px;"></div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(16,185,129,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Character Error Rate</div>
+              <div id="ocr-cer-val" style="font-size:1.5rem;font-weight:700;color:var(--emerald);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(245,158,11,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Deskew Angle</div>
+              <div id="ocr-deskew-val" style="font-size:1.5rem;font-weight:700;color:var(--amber);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(139,92,246,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Word Count</div>
+              <div id="ocr-word-count" style="font-size:1.5rem;font-weight:700;color:var(--violet);">—</div>
+            </div>
+          </div>
+
+          <textarea id="ocr-text-output" rows="8" readonly style="width:100%;resize:vertical;padding:0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.25);background:rgba(15,23,42,0.7);color:var(--text-primary);font-family:monospace;font-size:0.82rem;box-sizing:border-box;" placeholder="Recognized text will appear here..."></textarea>
+
+          <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <input type="text" id="ocr-corpus-title" placeholder="Document title for corpus (required)" style="flex:1;min-width:200px;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;">
+            <button class="btn btn-secondary" id="btn-ocr-add-corpus" onclick="app.addOcrToCorpus()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M12 5v14M5 12h14"/></svg>
+              Add to Corpus
+            </button>
+          </div>
+        </div>
+
+        <!-- OCR History Table -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h3 class="panel-title">OCR Scan History</h3>
+              <p class="panel-subtitle">Recent scans stored in local database</p>
+            </div>
+            <button class="btn btn-ghost" onclick="app.refreshOcrHistory()" style="font-size:0.8rem;padding:0.4rem 0.8rem;">Refresh</button>
+          </div>
+          <div style="overflow-x:auto;margin-top:0.5rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Filename</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Confidence</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">CER / Quality</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Words</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Deskew</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Scanned At</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ocr-history-tbody">
+                <tr><td colspan="7" style="text-align:center;padding:1.5rem;color:var(--text-muted);">No scans yet — run OCR pipeline above</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: BATCH ANALYSIS ==================== -->
+      <section class="tab-panel" id="panel-batch">
+        <div class="panel-card glass-panel">
+          <div class="panel-header" style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;">
+            <div>
+              <h3 class="panel-title">Batch Submissions Analysis</h3>
+              <p class="panel-subtitle">Compare 1 Original Reference against 10+ Suspicious documents with average similarity &amp; copied data %, or run class-wide LSH screening</p>
+            </div>
+            <div style="display:flex;gap:0.4rem;background:rgba(99,102,241,0.08);padding:0.3rem;border-radius:10px;border:1px solid rgba(99,102,241,0.2);">
+              <button class="btn btn-sm btn-primary" id="btn-batch-mode-ref" onclick="app.switchBatchMode('reference')">1 Original vs Many Suspects</button>
+              <button class="btn btn-sm btn-ghost" id="btn-batch-mode-lsh" onclick="app.switchBatchMode('lsh')">All-vs-All LSH Matrix</button>
+            </div>
+          </div>
+
+          <!-- MODE 1: 1 ORIGINAL VS MULTIPLE SUSPECTS -->
+          <div id="batch-mode-reference">
+            <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:1.25rem;margin-bottom:1.25rem;">
+              <div>
+                <label for="batch-ref-doc" style="display:block;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.4rem;font-weight:600;">
+                  📗 Select Original Reference Document
+                </label>
+                <select id="batch-ref-doc" class="form-select selector-highlight-a" style="width:100%;">
+                  <option value="">-- Loading Original Documents --</option>
+                </select>
+
+                <div style="margin-top:1rem;">
+                  <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Flagging Threshold</label>
+                  <div style="display:flex;align-items:center;gap:0.5rem;">
+                    <input type="range" id="batch-ref-threshold" min="0.05" max="0.9" step="0.05" value="0.20" style="flex:1;" oninput="document.getElementById('batch-ref-threshold-val').textContent=Math.round(parseFloat(this.value)*100)+'%'">
+                    <span id="batch-ref-threshold-val" style="font-weight:700;color:var(--indigo);min-width:4ch;">20%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                  <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">
+                    📕 Select Suspicious / Candidate Documents (<span id="batch-suspect-selected-count">0</span> selected)
+                  </label>
+                  <div style="display:flex;gap:0.4rem;">
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="app.toggleAllBatchSuspects(true)" style="font-size:0.75rem;padding:0.2rem 0.5rem;">Select All Suspects</button>
+                    <button type="button" class="btn btn-sm btn-ghost" onclick="app.toggleAllBatchSuspects(false)" style="font-size:0.75rem;padding:0.2rem 0.5rem;">Clear</button>
+                  </div>
+                </div>
+                <div id="batch-suspect-list" style="max-height:175px;overflow-y:auto;border:1px solid rgba(99,102,241,0.25);border-radius:10px;padding:0.5rem 0.75rem;background:rgba(99,102,241,0.03);">
+                  <div style="color:var(--text-muted);font-size:0.82rem;">Loading suspicious documents…</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-primary" id="btn-run-batch-ref" onclick="app.executeBatchReferenceAnalysis()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Compare Original vs Selected Suspects
+              </button>
+              <span style="font-size:0.8rem;color:var(--text-muted);">Calculates per-document &amp; average similarity + % of original data copied</span>
+            </div>
+          </div>
+
+          <!-- MODE 2: ALL-VS-ALL LSH SETTINGS -->
+          <div id="batch-mode-lsh" style="display:none;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.25rem;">
+              <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Similarity Threshold</label>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <input type="range" id="batch-threshold" min="0.05" max="0.9" step="0.05" value="0.20" style="flex:1;" oninput="document.getElementById('batch-threshold-val').textContent=parseFloat(this.value).toFixed(2)">
+                  <span id="batch-threshold-val" style="font-weight:700;color:var(--indigo);min-width:3ch;">0.20</span>
+                </div>
+              </div>
+              <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">MinHash Permutations</label>
+                <select id="batch-num-perm" class="form-select" style="width:100%;">
+                  <option value="64">64 (Fast)</option>
+                  <option value="100" selected>100 (Default)</option>
+                  <option value="200">200 (Precise)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">LSH Bands</label>
+                <select id="batch-num-bands" class="form-select" style="width:100%;">
+                  <option value="10">10 bands</option>
+                  <option value="25" selected>25 bands (Default)</option>
+                  <option value="50">50 bands</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-primary" id="btn-run-batch" onclick="app.executeBatchAnalysis()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Run All-vs-All Batch Analysis
+              </button>
+              <span style="font-size:0.8rem;color:var(--text-muted);">Analyzes all documents currently in corpus using MinHash + LSH</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-vs-Many Summary Stats -->
+        <div class="panel-card glass-panel" id="batch-ref-stats-card" style="display:none;">
+          <div class="panel-header" style="margin-bottom:0.75rem;">
+            <h3 class="panel-title">Average Similarity &amp; Copied Data Summary</h3>
+            <p class="panel-subtitle" id="batch-ref-summary-subtitle">Reference document compared against suspect submissions</p>
+          </div>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <div style="flex:1;min-width:140px;background:rgba(99,102,241,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Suspects Compared</div>
+              <div id="batch-ref-stat-count" style="font-size:1.5rem;font-weight:700;color:var(--indigo);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(245,158,11,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Average Similarity</div>
+              <div id="batch-ref-stat-avgsim" style="font-size:1.5rem;font-weight:700;color:var(--amber);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(239,68,68,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Average Data Copied</div>
+              <div id="batch-ref-stat-avgcopied" style="font-size:1.5rem;font-weight:700;color:var(--rose);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(16,185,129,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Highest Match / Flagged</div>
+              <div id="batch-ref-stat-max" style="font-size:1.5rem;font-weight:700;color:var(--emerald);">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-vs-Many Results Table -->
+        <div class="panel-card glass-panel" id="batch-ref-results-card" style="display:none;">
+          <div class="panel-header">
+            <h3 class="panel-title">Suspect Documents vs Original Reference</h3>
+            <p class="panel-subtitle">Ordered from highest copied data % to lowest</p>
+          </div>
+          <div style="overflow-x:auto;margin-top:0.5rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border-light, rgba(148,163,184,0.2));">
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);">#</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);">Suspect Document</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Similarity %</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Original Data Copied %</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Matched Words</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Risk Level</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Action</th>
+                </tr>
+              </thead>
+              <tbody id="batch-ref-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Batch Stats summary (All-vs-All LSH) -->
+        <div class="panel-card glass-panel" id="batch-stats-card" style="display:none;">
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <div style="flex:1;min-width:140px;background:rgba(99,102,241,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Documents Analyzed</div>
+              <div id="batch-stat-docs" style="font-size:1.5rem;font-weight:700;color:var(--indigo);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(239,68,68,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Candidate Pairs Found</div>
+              <div id="batch-stat-candidates" style="font-size:1.5rem;font-weight:700;color:var(--rose);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(16,185,129,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Exhaustive Pairs</div>
+              <div id="batch-stat-exhaustive" style="font-size:1.5rem;font-weight:700;color:var(--emerald);">—</div>
+            </div>
+            <div style="flex:1;min-width:140px;background:rgba(245,158,11,0.1);border-radius:10px;padding:0.75rem 1rem;">
+              <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.25rem;">Analysis Time</div>
+              <div id="batch-stat-time" style="font-size:1.5rem;font-weight:700;color:var(--amber);">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidate Pairs Table (All-vs-All LSH) -->
+        <div class="panel-card glass-panel" id="batch-pairs-card" style="display:none;">
+          <div class="panel-header">
+            <h3 class="panel-title">Flagged Candidate Pairs</h3>
+            <p class="panel-subtitle">Document pairs exceeding similarity threshold — ordered by estimated Jaccard similarity</p>
+          </div>
+          <div style="overflow-x:auto;margin-top:0.5rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border-light, rgba(148,163,184,0.2));">
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);">#</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);">Document A</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);">Document B</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Est. Similarity</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Risk Level</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);">Action</th>
+                </tr>
+              </thead>
+              <tbody id="batch-pairs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Similarity Matrix Heatmap -->
+        <div class="panel-card glass-panel" id="batch-matrix-card" style="display:none;">
+          <div class="panel-header">
+            <h3 class="panel-title">Similarity Matrix</h3>
+            <p class="panel-subtitle">Cross-document similarity heatmap — darker cells indicate higher similarity between document pairs</p>
+          </div>
+          <div id="batch-matrix-container" style="overflow-x:auto;margin-top:0.5rem;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: CERTIFICATE HUB ==================== -->
+      <section class="tab-panel" id="panel-certificates">
+
+        <!-- Sub-section A: Register Certificate -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header">
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--indigo);flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <div>
+                <h3 class="panel-title">Register &amp; Sign New Certificate</h3>
+                <p class="panel-subtitle">Add an issuer-approved master record to this local registry and apply its HMAC-SHA256 seal.</p>
+              </div>
+            </div>
+          </div>
+          <div role="note" style="margin-bottom:0.9rem;padding:0.75rem 0.9rem;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:rgba(245,158,11,0.08);font-size:0.78rem;color:var(--text-body);">
+            This local registry is the trust source. Only an authorized issuer/operator should add master records; the local seal proves consistency with this instance, not an institution's identity. Do not expose this app to untrusted users without access controls.
+          </div>
+          <div class="cert-upload-zone" id="cert-register-dropzone">
+            <input type="file" id="cert-register-file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="cert-upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="cert-upload-title">Upload master certificate file</div>
+            <div class="cert-upload-sub">PDF, PNG or JPG · up to 20 MB · OCR + QR extraction runs automatically</div>
+            <div class="cert-upload-actions">
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('cert-register-file').click()">Choose file</button>
+              <button type="button" class="btn btn-ghost" id="btn-analyze-cert-file" onclick="app.analyzeCertificateFileForRegistration()" style="display:none;">Analyze &amp; auto-fill</button>
+            </div>
+            <div id="cert-register-file-meta" class="cert-upload-meta" style="display:none;"></div>
+          </div>
+          <div class="cert-form-divider"><span>or enter details manually</span></div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.75rem;margin-bottom:1rem;">
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Certificate ID *</label>
+              <input type="text" id="cert-id" placeholder="e.g. CERT-2024-001" style="width:100%;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Recipient Name *</label>
+              <input type="text" id="cert-student" placeholder="Full name of recipient" style="width:100%;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Program / Course</label>
+              <input type="text" id="cert-program" placeholder="e.g. B.Tech Computer Science" style="width:100%;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Issue Date</label>
+              <input type="date" id="cert-date" style="width:100%;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Issuing Institution</label>
+              <input type="text" id="cert-institution" placeholder="University / Organization" style="width:100%;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Grade / GPA</label>
+              <input type="text" id="cert-grade" placeholder="e.g. A+ / 9.2 CGPA" style="width:100%;padding:0.5rem 0.75rem;border-radius:8px;border:1px solid rgba(99,102,241,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btn-register-cert" onclick="app.executeRegisterCertificate()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Sign &amp; Register Certificate
+          </button>
+
+          <!-- Registration result -->
+          <div id="cert-register-result" style="display:none;margin-top:1rem;padding:1rem;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);">
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--emerald);flex-shrink:0;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <strong style="color:var(--emerald);">Certificate Registered &amp; Sealed</strong>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.82rem;">
+              <div><span style="color:var(--text-muted);">Certificate ID:</span> <span id="cert-res-id" style="color:var(--text-primary);font-weight:600;"></span></div>
+              <div><span style="color:var(--text-muted);">Algorithm:</span> <span id="cert-res-algo" style="color:var(--text-primary);">HMAC-SHA256</span></div>
+              <div style="grid-column:1/-1;"><span style="color:var(--text-muted);">SHA-256 Fingerprint:</span> <code id="cert-res-hash" style="color:var(--cyan);font-size:0.78rem;word-break:break-all;"></code></div>
+              <div style="grid-column:1/-1;"><span style="color:var(--text-muted);">Signature (first 64 chars):</span> <code id="cert-res-sig" style="color:var(--violet);font-size:0.78rem;word-break:break-all;"></code></div>
+              <div id="cert-register-extra" style="grid-column:1/-1;margin-top:0.35rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-section B: Certificate Registry Table -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h3 class="panel-title">Certificate Registry</h3>
+              <p class="panel-subtitle">All issued certificates stored with cryptographic seals — click Verify to check authenticity</p>
+            </div>
+            <button class="btn btn-ghost" onclick="app.refreshCertificateRegistry()" style="font-size:0.8rem;padding:0.4rem 0.8rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;margin-right:4px;vertical-align:middle;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>Refresh
+            </button>
+          </div>
+          <div style="overflow-x:auto;margin-top:0.5rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.1);">
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Cert ID</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Recipient</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Issuer</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Program</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Issue Date</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Registered At</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cert-registry-tbody">
+                <tr><td colspan="7" style="text-align:center;padding:1.5rem;color:var(--text-muted);">No certificates registered yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-section C: AI Certificate Verification & Tampering Detection -->
+        <div class="panel-card glass-panel" id="cert-ai-verify-card">
+          <div class="panel-header">
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--violet);flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div>
+                <h3 class="panel-title">AI Certificate Verification &amp; Tampering Detection</h3>
+                <p class="panel-subtitle">Upload a certificate to verify its QR seal against trusted issuer records, compare OCR fields, check SHA-256 and detect tampering</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-upload-zone" id="cert-verify-dropzone">
+            <input type="file" id="cert-verify-file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="cert-upload-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="cert-upload-title">Drop a certificate here or choose a file</div>
+            <div class="cert-upload-sub">PDF, PNG, JPG or JPEG · QR + OCR + SHA-256 + tamper analysis</div>
+            <div class="cert-upload-actions">
+              <button type="button" class="btn btn-secondary" onclick="document.getElementById('cert-verify-file').click()">Choose certificate</button>
+            </div>
+            <div id="cert-verify-file-meta" class="cert-upload-meta" style="display:none;"></div>
+          </div>
+
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-end;margin-top:0.85rem;">
+            <div style="flex:1;min-width:220px;">
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Expected Certificate ID (optional)</label>
+              <input type="text" id="cert-verify-id-hint" placeholder="e.g. CERT-2024-001 — used only if the QR/OCR cannot identify the record" style="width:100%;padding:0.55rem 0.75rem;border-radius:8px;border:1px solid var(--border-medium);background:var(--bg-surface);color:var(--text-body);font-size:0.85rem;box-sizing:border-box;">
+            </div>
+            <button class="btn btn-primary" id="btn-run-cert-verify" onclick="app.verifyCertificateFile()" style="white-space:nowrap;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Run AI Verification
+            </button>
+          </div>
+
+          <div id="cert-verify-result" style="display:none;margin-top:1rem;"></div>
+        </div>
+
+        <!-- Sub-section D: Verification History -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h3 class="panel-title">Verification History</h3>
+              <p class="panel-subtitle">Every uploaded certificate check is stored with its verdict, trust score and downloadable report</p>
+            </div>
+            <button class="btn btn-ghost" onclick="app.refreshCertificateVerificationHistory()" style="font-size:0.8rem;padding:0.4rem 0.8rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;margin-right:4px;vertical-align:middle;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg>Refresh
+            </button>
+          </div>
+          <div style="overflow-x:auto;margin-top:0.5rem;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.82rem;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border-light);">
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">File</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Certificate ID</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Verdict</th>
+                  <th style="text-align:center;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Trust</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Checked At</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;color:var(--text-muted);font-weight:600;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cert-verification-history-tbody">
+                <tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">No certificate verification runs yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-section E: Registry ID Lookup -->
+        <div class="panel-card glass-panel">
+          <div class="panel-header">
+            <div style="display:flex;align-items:center;gap:0.6rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--cyan);flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <div>
+                <h3 class="panel-title">Certificate Verification</h3>
+                <p class="panel-subtitle">Enter a Certificate ID to perform cryptographic verification — the system re-computes the HMAC-SHA256 seal and checks registry authenticity</p>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:flex-end;">
+            <div style="flex:1;min-width:200px;">
+              <label style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;font-weight:600;">Certificate ID to Verify</label>
+              <input type="text" id="cert-lookup-id" placeholder="e.g. Coursera_01" style="width:100%;padding:0.55rem 0.75rem;border-radius:8px;border:1px solid rgba(6,182,212,0.3);background:rgba(15,23,42,0.6);color:var(--text-primary);font-size:0.85rem;box-sizing:border-box;" onkeydown="if(event.key==='Enter') app.lookupCertificate()">
+            </div>
+            <button class="btn btn-secondary" onclick="app.lookupCertificate()" style="white-space:nowrap;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Verify Certificate
+            </button>
+          </div>
+          <div id="cert-lookup-result" style="display:none;margin-top:1rem;border-radius:10px;"></div>
         </div>
       </section>
 
@@ -842,9 +1723,9 @@
   </div>
 
   <!-- JavaScript Modules -->
-  <script src="js/api.js?v=3.2"></script>
-  <script src="js/visualizer.js?v=3.2"></script>
-  <script src="js/charts.js?v=3.2"></script>
-  <script src="js/app.js?v=3.2"></script>
+  <script src="js/api.js?v=4.4"></script>
+  <script src="js/visualizer.js?v=4.4"></script>
+  <script src="js/charts.js?v=4.4"></script>
+  <script src="js/app.js?v=4.4"></script>
 </body>
 </html>

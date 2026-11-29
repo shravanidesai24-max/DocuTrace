@@ -62,6 +62,34 @@ DocuTrace directly implements and evaluates four foundational algorithms from th
 * Computes dual SHA-256 hashes: raw binary bytes and whitespace-normalized text.
 * Provides instantaneous $O(1)$ lookup for duplicate assignments or re-uploaded documents.
 
+### F. Longest Common Subsequence (LCS) for Structural Similarity
+* **Purpose:** Evaluates academic assignment organization, heading sequences, and document outlines.
+* **Recurrence Relation (Paper Eq. 2):**
+  $$L(i, j) = \begin{cases} 0 & i = 0 \text{ or } j = 0 \\ 1 + L(i-1, j-1) & A_i = B_j \\ \max(L(i-1, j), L(i, j-1)) & A_i \neq B_j \end{cases}$$
+* **Normalized Structural Similarity (Paper Eq. 3):**
+  $$S_s(A, B) = \frac{\text{LCS}(A, B)}{\max(|A|, |B|)}$$
+* **Complexity:** Time $O(N \times M)$, Space $O(N \times M)$ DP matrix.
+
+### G. Image & Diagram Similarity ($S_i$)
+* **Purpose:** Detects copied, resized, or rotated diagrams, flowcharts, circuit schematics, and screenshots.
+* **Perceptual Hashing (DCT-based pHash) (Paper Eq. 1):**
+  $$S_p(A, B) = 1 - \frac{H(p_A, p_B)}{L}$$
+  where $H$ is the bitwise Hamming distance and $L = 64$ bits.
+* **SSIM & ORB Matching:** Structural Similarity Index (luminance, contrast, structure) combined with `cv2.ORB_create()` rotation-invariant keypoint detection.
+
+### H. MinHash & Locality Sensitive Hashing (LSH)
+* **Purpose:** Candidate pair screening for batch assignments to avoid exhaustive $O(K^2)$ comparisons (Paper Eq. 13).
+* **Mechanism:** Indexes $M = 100$ MinHash permutations into $b = 25$ bands with $r = 4$ rows per band to bucket candidate pairs in sub-quadratic time.
+
+### I. Multimodal Composite Framework (Paper Section V, Eq. 14)
+* **Mathematical Formulation:**
+  $$S_{\text{total}} = w_t S_t + w_i S_i + w_s S_s + w_p S_p \quad \text{where} \quad w_t + w_i + w_s + w_p = 1$$
+* **Modalities:**
+  - $S_t$: Textual similarity (Jaccard + Sentence Alignment Levenshtein)
+  - $S_p$: Passage similarity (Rabin-Karp Rolling Hash)
+  - $S_s$: Structural similarity (Heading Sequence LCS)
+  - $S_i$: Image similarity (pHash, SSIM, ORB)
+
 ---
 
 ## 3. System Architecture & Directory Structure
@@ -108,7 +136,7 @@ Ensure Python 3.10+ is installed, open a terminal in the project root directory,
 ```bash
 pip install -r requirements.txt
 ```
-*(Dependencies: `fastapi`, `uvicorn`, `python-multipart`, `reportlab`, `pypdf`, `python-docx`)*
+*(Dependencies include `fastapi`, `uvicorn`, `python-multipart`, `reportlab`, `pypdf`, `pymupdf`, `python-docx`, `opencv-python-headless`, `pytesseract`, `pillow`, and `qrcode`.)*
 
 ### Step 2: Start the Application Server
 
@@ -158,4 +186,18 @@ DocuTrace starts with a clean, empty repository (0 documents), allowing you to u
    - Generates the comparative analysis table and interactive SVG runtime scaling curves.
 7. **Step 7: Interactive Analysis Visualizer**
    - Inspect phrase search tables, dynamic alignment matrices, window slides, and vocabulary overlap.
+
+---
+
+## 6. Certificate Registry & Verification
+
+The **Certificate Hub** accepts PDF, PNG, JPG, and JPEG certificates. An issuer/operator adds an approved master file to the local SQLite registry; the system extracts fields, creates a signed QR seal, and retains the master file. Verification compares the uploaded document with that record, checks the QR signature and SHA-256 where available, extracts the printed fields from PDF text or OCR, and reports visual/metadata tampering signals. Each run is saved with a downloadable PDF report.
+
+- **VERIFIED** requires a matching registry record, valid QR seal, matching extracted recipient name, certificate ID, issue date, and issuer, and no detected tampering indicators.
+- **SUSPICIOUS** means a trusted record exists but a field, hash, OCR, or forensic check needs review.
+- **INVALID** means there is no matching trusted record, the signed QR is invalid, or document identities conflict.
+
+An unreadable required field is not treated as a match. Install the Tesseract OCR executable as well as Python packages for scanned/image certificates; PDF text extraction may work without it for text-based PDFs.
+
+**Trust boundary:** the local SQLite registry is the source of trusted issuer records. HMAC seals verify consistency with this DocuTrace instance; they do not prove an external institution's identity. Only issuer-authorized operators should register master records. The project currently has no user authentication or issuer identity provider, so keep it on a trusted local machine and add access controls before network exposure. Certificate uploads and reports are stored under `uploads/certificates/` and are not served as static files.
 

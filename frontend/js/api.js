@@ -16,6 +16,12 @@ const api = {
     }
   },
 
+  async getDashboardActivity() {
+    const res = await fetch(`${API_BASE}/api/dashboard/activity`);
+    if (!res.ok) throw new Error("Failed to load dashboard activity");
+    return await res.json();
+  },
+
   async getDocuments() {
     const res = await fetch(`${API_BASE}/api/documents`);
     if (!res.ok) throw new Error("Failed to fetch documents corpus.");
@@ -159,6 +165,170 @@ const api = {
     });
 
     if (!res.ok) throw new Error("Algorithm demo execution failed.");
+    return await res.json();
+  },
+
+  async batchCompare({ docIds = null, threshold = 0.20, numPerm = 100, numBands = 25 } = {}) {
+    const res = await fetch(`${API_BASE}/api/batch-compare`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        doc_ids: docIds,
+        threshold: threshold,
+        num_perm: numPerm,
+        num_bands: numBands
+      })
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || "Batch comparison failed.");
+    }
+    return await res.json();
+  },
+
+  async batchCompareReference({ referenceDocId, suspectDocIds = null, threshold = 0.20 } = {}) {
+    const res = await fetch(`${API_BASE}/api/batch-compare-reference`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        reference_doc_id: referenceDocId,
+        suspect_doc_ids: suspectDocIds,
+        threshold: threshold
+      })
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || "1-vs-Many batch comparison failed.");
+    }
+    return await res.json();
+  },
+
+  async processOcr({ file, referenceHint = "" }) {
+    const formData = new FormData();
+    formData.append("file", file);
+    if (referenceHint) formData.append("reference_hint", referenceHint);
+
+    const res = await fetch(`${API_BASE}/api/ocr/process`, {
+      method: "POST",
+      body: formData
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || "OCR processing failed.");
+    }
+    return await res.json();
+  },
+
+  async addOcrToCorpus(payload) {
+    const res = await fetch(`${API_BASE}/api/ocr/add-to-corpus`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || "Failed to add OCR text to corpus.");
+    }
+    return await res.json();
+  },
+
+  async getOcrResults() {
+    const res = await fetch(`${API_BASE}/api/ocr/results`);
+    if (!res.ok) throw new Error("Failed to load OCR scan history.");
+    return await res.json();
+  },
+
+  async deleteOcrResult(ocrId) {
+    const res = await fetch(`${API_BASE}/api/ocr/results/${encodeURIComponent(ocrId)}`, { method: "DELETE" });
+    if (!res.ok) throw new Error("Failed to delete OCR record.");
+    return await res.json();
+  },
+
+  async registerCertificate(payload) {
+    const res = await fetch(`${API_BASE}/api/certificates/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.detail || "Certificate registration failed.");
+    }
+    return await res.json();
+  },
+
+  async getCertificates() {
+    const res = await fetch(`${API_BASE}/api/certificates`);
+    if (!res.ok) throw new Error("Failed to load certificates registry.");
+    return await res.json();
+  },
+
+  async verifyCertificate(certId) {
+    const res = await fetch(`${API_BASE}/api/certificates/verify/${encodeURIComponent(certId)}`);
+    if (!res.ok) throw new Error("Verification request failed.");
+    return await res.json();
+  },
+
+  async analyzeCertificateFile(formData) {
+    const res = await fetch(`${API_BASE}/api/certificates/analyze-upload`, {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      const detail = typeof errData.detail === "string" ? errData.detail : "Certificate analysis failed.";
+      throw new Error(detail);
+    }
+    return await res.json();
+  },
+
+  async registerCertificateUpload(formData) {
+    const res = await fetch(`${API_BASE}/api/certificates/register-upload`, {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      const detail = typeof errData.detail === "string" ? errData.detail : "Certificate registration failed.";
+      throw new Error(detail);
+    }
+    return await res.json();
+  },
+
+  async verifyCertificateUpload(formData) {
+    const res = await fetch(`${API_BASE}/api/certificates/verify-upload`, {
+      method: "POST",
+      body: formData
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      const detail = typeof errData.detail === "string" ? errData.detail : "Certificate verification failed.";
+      throw new Error(detail);
+    }
+    return await res.json();
+  },
+
+  async getCertificateVerifications(limit = 25) {
+    const res = await fetch(`${API_BASE}/api/certificates/verifications?limit=${encodeURIComponent(limit)}`);
+    if (!res.ok) throw new Error("Failed to load certificate verification history.");
+    return await res.json();
+  },
+
+  async getCertificateVerification(verificationId) {
+    const res = await fetch(`${API_BASE}/api/certificates/verifications/${encodeURIComponent(verificationId)}`);
+    if (!res.ok) throw new Error("Failed to load the verification report.");
+    return await res.json();
+  },
+
+  async deleteCertificateVerification(verificationId) {
+    const res = await fetch(`${API_BASE}/api/certificates/verifications/${encodeURIComponent(verificationId)}`, {
+      method: "DELETE"
+    });
+    if (!res.ok) throw new Error("Failed to delete the verification run.");
     return await res.json();
   }
 };

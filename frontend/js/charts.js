@@ -124,5 +124,120 @@ const benchmarkCharts = {
     `;
 
     svg.innerHTML = svgHtml;
+  },
+
+  renderScenarioComparisonChart(svgId, scenarios) {
+    const svg = document.getElementById(svgId);
+    if (!svg || !scenarios || scenarios.length === 0) return;
+
+    const width = 500;
+    const height = 240;
+    const padding = { top: 30, right: 20, bottom: 42, left: 48 };
+    const chartW = width - padding.left - padding.right;
+    const chartH = height - padding.top - padding.bottom;
+
+    const scaleY = (val) => padding.top + chartH - (Math.min(100, Math.max(0, val)) / 100) * chartH;
+    const groupW = chartW / scenarios.length;
+    const barW = Math.min(22, (groupW - 22) / 3);
+
+    const barsHtml = scenarios.map((item, idx) => {
+      const gx = padding.left + idx * groupW + (groupW - barW * 3 - 8) / 2;
+      const vals = [
+        { v: item.exact_only_pct || 0, color: "#94a3b8" },
+        { v: item.vocab_only_pct || 0, color: "#06b6d4" },
+        { v: item.docutrace_score_pct || 0, color: "#4f46e5" }
+      ];
+      const rects = vals.map((b, bIdx) => {
+        const x = gx + bIdx * (barW + 4);
+        const y = scaleY(b.v);
+        const h = Math.max(2, padding.top + chartH - y);
+        return `
+          <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="3" fill="${b.color}"/>
+          <text x="${x + barW / 2}" y="${Math.max(padding.top + 8, y - 4)}" fill="#334155" font-size="8.5" font-weight="700" text-anchor="middle">${Math.round(b.v)}%</text>
+        `;
+      }).join("");
+
+      const cx = padding.left + idx * groupW + groupW / 2;
+      return `
+        ${rects}
+        <text x="${cx}" y="${height - padding.bottom + 16}" fill="#475569" font-size="10" font-weight="600" text-anchor="middle">${item.scenario}</text>
+      `;
+    }).join("");
+
+    svg.innerHTML = `
+      <line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${height - padding.bottom}" stroke="#cbd5e1" stroke-width="1.5"/>
+      <line x1="${padding.left}" y1="${height - padding.bottom}" x2="${width - padding.right}" y2="${height - padding.bottom}" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <line x1="${padding.left}" y1="${scaleY(50)}" x2="${width - padding.right}" y2="${scaleY(50)}" stroke="#e2e8f0" stroke-dasharray="4"/>
+      <line x1="${padding.left}" y1="${scaleY(100)}" x2="${width - padding.right}" y2="${scaleY(100)}" stroke="#e2e8f0" stroke-dasharray="4"/>
+
+      <text x="${padding.left - 8}" y="${height - padding.bottom}" fill="#64748b" font-size="10" font-weight="600" text-anchor="end">0%</text>
+      <text x="${padding.left - 8}" y="${scaleY(50) + 3}" fill="#64748b" font-size="10" font-weight="600" text-anchor="end">50%</text>
+      <text x="${padding.left - 8}" y="${scaleY(100) + 4}" fill="#64748b" font-size="10" font-weight="600" text-anchor="end">100%</text>
+
+      ${barsHtml}
+
+      <text x="${width / 2}" y="${height - 6}" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">Document Comparison Scenario</text>
+
+      <rect x="${padding.left + 8}" y="8" width="9" height="9" rx="2" fill="#94a3b8"/>
+      <text x="${padding.left + 21}" y="16" fill="#0f172a" font-size="10" font-weight="600">Exact Only</text>
+
+      <rect x="${padding.left + 96}" y="8" width="9" height="9" rx="2" fill="#06b6d4"/>
+      <text x="${padding.left + 109}" y="16" fill="#0f172a" font-size="10" font-weight="600">Vocabulary Only</text>
+
+      <rect x="${padding.left + 206}" y="8" width="9" height="9" rx="2" fill="#4f46e5"/>
+      <text x="${padding.left + 219}" y="16" fill="#0f172a" font-size="10" font-weight="600">DocuTrace Multi-Layer</text>
+    `;
+  },
+
+  renderAccuracyCalibrationChart(svgId, pointsData) {
+    const svg = document.getElementById(svgId);
+    if (!svg || !pointsData || pointsData.length === 0) return;
+
+    const width = 500;
+    const height = 240;
+    const padding = { top: 30, right: 28, bottom: 42, left: 52 };
+    const chartW = width - padding.left - padding.right;
+    const chartH = height - padding.top - padding.bottom;
+
+    const scaleX = (val) => padding.left + (val / 100) * chartW;
+    const scaleY = (val) => padding.top + chartH - (Math.min(100, Math.max(0, val)) / 100) * chartH;
+
+    const idealPts = pointsData.map(p => `${scaleX(p.target_overlap_pct)},${scaleY(p.target_overlap_pct)}`).join(" ");
+    const exactPts = pointsData.map(p => `${scaleX(p.target_overlap_pct)},${scaleY(p.exact_only_pct)}`).join(" ");
+    const docuPts = pointsData.map(p => `${scaleX(p.target_overlap_pct)},${scaleY(p.docutrace_score_pct)}`).join(" ");
+
+    svg.innerHTML = `
+      <line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${height - padding.bottom}" stroke="#cbd5e1" stroke-width="1.5"/>
+      <line x1="${padding.left}" y1="${height - padding.bottom}" x2="${width - padding.right}" y2="${height - padding.bottom}" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <line x1="${padding.left}" y1="${scaleY(50)}" x2="${width - padding.right}" y2="${scaleY(50)}" stroke="#e2e8f0" stroke-dasharray="4"/>
+      <line x1="${padding.left}" y1="${scaleY(100)}" x2="${width - padding.right}" y2="${scaleY(100)}" stroke="#e2e8f0" stroke-dasharray="4"/>
+
+      <text x="${padding.left - 8}" y="${height - padding.bottom}" fill="#64748b" font-size="10" font-weight="600" text-anchor="end">0%</text>
+      <text x="${padding.left - 8}" y="${scaleY(50) + 3}" fill="#64748b" font-size="10" font-weight="600" text-anchor="end">50%</text>
+      <text x="${padding.left - 8}" y="${scaleY(100) + 4}" fill="#64748b" font-size="10" font-weight="600" text-anchor="end">100%</text>
+
+      <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" points="${idealPts}"/>
+      <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" points="${exactPts}"/>
+      <polyline fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" points="${docuPts}"/>
+
+      ${pointsData.map(p => `
+        <circle cx="${scaleX(p.target_overlap_pct)}" cy="${scaleY(p.exact_only_pct)}" r="4" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8"/>
+        <circle cx="${scaleX(p.target_overlap_pct)}" cy="${scaleY(p.docutrace_score_pct)}" r="4.8" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+        <text x="${scaleX(p.target_overlap_pct)}" y="${height - padding.bottom + 16}" fill="#64748b" font-size="10" font-weight="600" text-anchor="middle">${p.target_overlap_pct}%</text>
+      `).join("")}
+
+      <text x="${width / 2}" y="${height - 6}" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">True Document Overlap (%)</text>
+
+      <line x1="${padding.left + 8}" y1="12" x2="${padding.left + 22}" y2="12" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="${padding.left + 27}" y="16" fill="#0f172a" font-size="10" font-weight="600">Ideal Target</text>
+
+      <rect x="${padding.left + 105}" y="8" width="9" height="9" rx="2" fill="#f59e0b"/>
+      <text x="${padding.left + 118}" y="16" fill="#0f172a" font-size="10" font-weight="600">Exact Match Only</text>
+
+      <rect x="${padding.left + 222}" y="8" width="9" height="9" rx="2" fill="#10b981"/>
+      <text x="${padding.left + 235}" y="16" fill="#0f172a" font-size="10" font-weight="600">DocuTrace Composite</text>
+    `;
   }
 };

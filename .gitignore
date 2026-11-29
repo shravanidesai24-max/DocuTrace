@@ -8,6 +8,7 @@ venv/
 # Secrets and environment variables
 .env
 .env.*
+backend/keystore/institution_signing_key.key
 
 # Local database
 docutrace.db

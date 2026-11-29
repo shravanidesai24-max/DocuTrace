@@ -129,7 +129,8 @@ def generate_inspection_pdf(
     composite_similarity_percentage: float,
     classification: str,
     sentence_matches: List[Dict[str, Any]],
-    generated_at: Optional[str] = None
+    generated_at: Optional[str] = None,
+    multimodal_framework: Optional[Dict[str, Any]] = None
 ) -> bytes:
     """
     Generates a PDF document buffer for the sentence-by-sentence plagiarism inspection.
@@ -319,7 +320,68 @@ def generate_inspection_pdf(
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
     story.append(summary_table)
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 10))
+
+    # Multi-Dimensional Analysis Table
+    if multimodal_framework and "components" in multimodal_framework:
+        mf = multimodal_framework
+        weights = mf.get("weights", {})
+        comp = mf.get("components", {})
+        st_info = comp.get("St_textual", {})
+        si_info = comp.get("Si_image", {})
+        ss_info = comp.get("Ss_structural", {})
+        sp_info = comp.get("Sp_passage", {})
+
+        mm_title = Paragraph("<b>Multi-Dimensional Similarity Breakdown</b>", ParagraphStyle("MMTitle", fontName="Helvetica-Bold", fontSize=9, textColor=colors.HexColor("#1e3a5f")))
+        
+        mm_table_data = [
+            [
+                Paragraph("<b>Analysis Dimension</b>", label_style),
+                Paragraph("<b>Weight</b>", label_style),
+                Paragraph("<b>Score</b>", label_style),
+                Paragraph("<b>Analysis Evidence & Methodology</b>", label_style)
+            ],
+            [
+                Paragraph("<b>Text Similarity</b>", val_style),
+                Paragraph(f"{weights.get('wt_text', 0.40)}", val_style),
+                Paragraph(f"<b>{st_info.get('percentage', 0.0)}%</b>", val_style),
+                Paragraph("Direct vocabulary overlap & sentence-level edit distance alignment", val_style)
+            ],
+            [
+                Paragraph("<b>Passage Matching</b>", val_style),
+                Paragraph(f"{weights.get('wp_passage', 0.25)}", val_style),
+                Paragraph(f"<b>{sp_info.get('percentage', 0.0)}%</b>", val_style),
+                Paragraph(f"Multi-word block matching ({sp_info.get('matched_windows', 0)} matching passages identified)", val_style)
+            ],
+            [
+                Paragraph("<b>Document Structure</b>", val_style),
+                Paragraph(f"{weights.get('ws_structure', 0.15)}", val_style),
+                Paragraph(f"<b>{ss_info.get('percentage', 0.0)}%</b>", val_style),
+                Paragraph(f"Section heading order alignment ({ss_info.get('lcs_length', 0)} headings in common sequence)", val_style)
+            ],
+            [
+                Paragraph("<b>Diagrams & Figures</b>", val_style),
+                Paragraph(f"{weights.get('wi_image', 0.20)}", val_style),
+                Paragraph(f"<b>{si_info.get('percentage', 0.0)}%</b>", val_style),
+                Paragraph(f"Visual fingerprint and feature matching ({si_info.get('doc_a_images', 0)} vs {si_info.get('doc_b_images', 0)} figures)", val_style)
+            ]
+        ]
+        mm_table = Table(mm_table_data, colWidths=[110, 50, 60, 320])
+        mm_table.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f1f5f9")),
+            ("BACKGROUND", (0, 1), (-1, -1), colors.HexColor("#ffffff")),
+            ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#cbd5e1")),
+            ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#e2e8f0")),
+            ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ("LEFTPADDING", (0, 0), (-1, -1), 6),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ]))
+        story.append(mm_title)
+        story.append(Spacer(1, 4))
+        story.append(mm_table)
+        story.append(Spacer(1, 10))
 
     # 3. Legend Bar
     legend_data = [[
